@@ -1,281 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Happy New Year 2026 — For My Special One</title>
-  <meta name="description" content="A glowing New Year 2026 greeting with fireworks and floating hearts — made just for you.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💕 A Little Surprise for You 💕</title>
   <style>
-    :root {
-      --bg1:#0d0015; --bg2:#1a002e; --bg3:#33004d;
-      --pink:#ff69b4; --deep-pink:#ff1493; --cyan:#00ffff;
-      --accent:#ffd54f;
-    }
     * { margin:0; padding:0; box-sizing:border-box; }
-    html, body { height:100%; }
     body {
-      min-height:100vh;
-      background: radial-gradient(110% 110% at 50% 50%, var(--bg1), var(--bg2), var(--bg3));
-      color:#fff;
-      font-family:'Poppins', system-ui, -apple-system, Segoe UI, sans-serif;
-      overflow:hidden;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      position:relative;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0f001a, #330033, #66004d);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: all 4s ease;
     }
-
-    /* Decorative stars backdrop */
-    .stars { position:absolute; inset:0; z-index:0; pointer-events:none; }
-    .stars::before, .stars::after {
-      content:""; position:absolute; inset:0;
-      background:
-        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.7), transparent 60%),
-        radial-gradient(1.8px 1.8px at 80% 30%, rgba(255,255,255,.5), transparent 60%),
-        radial-gradient(1.6px 1.6px at 30% 70%, rgba(255,255,255,.6), transparent 60%),
-        radial-gradient(2.2px 2.2px at 60% 60%, rgba(255,255,255,.6), transparent 60%);
-      opacity:.4;
+    #intro {
+      font-size: 3.5rem;
+      cursor: pointer;
+      text-shadow: 0 0 25px #ff69b4, 0 0 50px #ff1493;
+      animation: softPulse 4s infinite alternate;
     }
-    .stars::after { filter: blur(1px); opacity:.25; }
+    @keyframes softPulse { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 1; transform: scale(1.05); } }
 
-    /* Layers */
-    .fireworks { position:absolute; inset:0; pointer-events:none; z-index:1; }
-    .hearts { position:absolute; inset:0; pointer-events:none; z-index:2; }
-
-    /* Firework particle */
-    .fw {
-      position:absolute;
-      width:8px; height:8px; border-radius:50%;
-      box-shadow: 0 0 24px #fff, 0 0 48px currentColor;
-      opacity:0;
-      animation: boom 1.8s ease-out forwards;
-      will-change: transform, opacity;
-    }
-    @keyframes boom {
-      0%   { transform: translate(0,0) scale(0.2); opacity:1; }
-      40%  { transform: translate(var(--dx), var(--dy)) scale(2.4) rotate(180deg); }
-      100% { transform: translate(calc(var(--dx) * 1.6), calc(var(--dy) * 1.6)) scale(4.2) rotate(360deg); opacity:0; }
-    }
-
-    /* Hearts */
+    #content { display: none; flex-direction: column; align-items: center; width: 90%; max-width: 800px; }
+    #hearts { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
     .heart {
-      position:absolute;
-      font-size:clamp(1.2rem, 2.2vw, 2rem);
-      color:#ff4da6;
-      opacity:0;
-      text-shadow: 0 0 12px var(--pink);
-      animation: rise linear forwards;
-      will-change: transform, opacity;
+      position: absolute;
+      font-size: 2.5rem;
+      color: #ff69b4;
+      opacity: 0;
+      animation: floatHeart 12s linear infinite;
+      text-shadow: 0 0 15px #ff1493;
     }
-    @keyframes rise {
-      0%   { transform: translateY(110vh) scale(0.6); opacity:0; }
-      18%  { opacity:1; }
-      100% { transform: translateY(-25vh) scale(1.5) rotate(720deg); opacity:0; }
-    }
-
-    /* Main card */
-    .wish-container {
-      position:relative;
-      z-index:10;
-      padding: clamp(16px, 4vw, 28px);
-      border-radius: 18px;
-      backdrop-filter: blur(6px);
-      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      box-shadow: 0 12px 60px rgba(0,0,0,.35), inset 0 0 40px rgba(255,255,255,.06);
-      max-width: 900px;
-      width: min(92vw, 900px);
-    }
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 5.2rem);
-      font-weight:800;
-      letter-spacing: 1px;
-      line-height:1.05;
-      margin:0;
-      text-shadow: 0 0 22px var(--deep-pink), 0 0 44px var(--pink), 0 0 72px var(--cyan);
-      animation: pulse 2.5s ease-in-out infinite alternate;
-    }
-    @keyframes pulse {
-      from { transform: scale(1); text-shadow: 0 0 18px var(--pink), 0 0 36px var(--deep-pink); }
-      to   { transform: scale(1.06); text-shadow: 0 0 38px var(--pink), 0 0 78px var(--deep-pink), 0 0 110px var(--cyan); }
-    }
-    .subtitle {
-      font-size: clamp(1rem, 3.5vw, 1.6rem);
-      margin: 16px 0 10px;
-      opacity:.95;
-      animation: fade 1.2s ease-in;
-    }
-    @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:.95; transform:translateY(0); } }
-
-    .kisses {
-      position:relative; height:80px; margin-top: 6px;
-    }
-    .kiss { font-size:clamp(2rem, 5vw, 3.4rem); position:absolute; animation: float 7s ease-in-out infinite; opacity:.8; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
-
-    /* Controls */
-    .controls {
-      margin-top: 16px;
-      display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
-    }
-    .btn {
-      border:none; border-radius:12px; padding:10px 14px; cursor:pointer;
-      color:#0d0015; background: linear-gradient(180deg, #fff, #f3f3f3);
-      font-weight:600;
-      box-shadow: 0 6px 20px rgba(0,0,0,.25);
-      transition: transform .12s ease, box-shadow .12s ease;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
-    .toggle {
-      color:#fff; background: linear-gradient(180deg, #7c3aed, #9333ea);
+    @keyframes floatHeart {
+      0% { transform: translateY(120vh) rotate(-20deg) scale(0.4); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(-30vh) rotate(720deg) scale(1.1); opacity: 0; }
     }
 
-    /* Footer */
-    footer {
-      position: absolute; bottom: 10px; left:50%; transform:translateX(-50%);
-      font-size: .9rem; opacity:.75; z-index: 10;
+    #countdown {
+      font-size: 3.8rem;
+      margin: 40px 0 30px;
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
+    .cd-unit {
+      background: rgba(255,105,180,0.15);
+      padding: 15px 25px;
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .cd-unit span { font-size: 1.3rem; display: block; margin-top: 8px; }
 
-    /* Respect reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .fw, .heart, h1, .kiss { animation: none !important; }
+    #message {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 30px 0;
+      opacity: 0;
+      text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493;
+      animation: reveal 5s forwards 2s;
     }
+    @keyframes reveal { to { opacity: 1; transform: scale(1.05); } }
+
+    #kiss-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0;
+      opacity: 0;
+      transition: opacity 3s ease 4s;
+    }
+    .kiss-img {
+      width: 260px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255,105,180,0.6);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1.5s ease;
+    }
+    #kiss-gallery.show .kiss-img { opacity: 1; transform: scale(1); }
+
+    #final {
+      font-size: 2.5rem;
+      margin-top: 40px;
+      opacity: 0;
+      animation: fadeIn 4s forwards 6s;
+    }
+    @keyframes fadeIn { to { opacity: 0.95; } }
+
+    .bg-reveal { background: linear-gradient(135deg, #330033, #66004d, #990066); }
   </style>
 </head>
 <body>
 
-  <div class="stars" aria-hidden="true"></div>
-  <div class="fireworks" id="fw" aria-hidden="true"></div>
-  <div class="hearts" id="hearts" aria-hidden="true"></div>
-
-  <main class="wish-container" role="main" aria-label="New Year Greeting">
-    <h1>HAPPY NEW YEAR 2026 💖🔥</h1>
-    <p class="subtitle">
-      To my cutest, sweetest, most special person — you light up my year. <br/>
-      Here’s to louder laughter, softer hugs, and brighter days ✨
-    </p>
-
-    <div class="kisses" aria-hidden="true">
-      <span class="kiss" style="left:22%; animation-delay: .8s;">💕</span>
-      <span class="kiss" style="left:64%; animation-delay: 2.2s;">😘</span>
-      <span class="kiss" style="left:43%; animation-delay: 3.6s;">💖</span>
-    </div>
-
-    <div class="controls" aria-label="Controls">
-      <button id="toggleFx" class="btn toggle" aria-pressed="true">Pause effects</button>
-      <button id="boomNow" class="btn">Boom now</button>
-      <button id="heartNow" class="btn">Release hearts</button>
-      <button id="editText" class="btn">Edit message</button>
-    </div>
-  </main>
-
-  <footer>
-    Made with 💜 for you — 2026
-  </footer>
-
-  <script>
-    const fwContainer = document.getElementById('fw');
-    const heartsContainer = document.getElementById('hearts');
-    const colors = ['#ff1493','#ff69b4','#00ffff','#ffff66','#ff7a45','#da70d6','#7fffd4'];
-    let fxEnabled = true;
-    let fwTimer = null;
-    let heartTimer = null;
-
-    const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
-
-    function makeParticle(xvw, yvh, color) {
-      const d = document.createElement('div');
-      d.className = 'fw';
-      d.style.left = xvw + 'vw';
-      d.style.top  = yvh + 'vh';
-      d.style.background = color;
-      // Random vector for spread
-      const angle = Math.random() * Math.PI * 2;
-      const mag = Math.random() * 12 + 6; // spread strength
-      d.style.setProperty('--dx', (Math.cos(angle) * mag) + 'px');
-      d.style.setProperty('--dy', (Math.sin(angle) * mag) + 'px');
-      return d;
-    }
-
-    function bigBoom(count=48) {
-      if (!fxEnabled) return;
-      const particles = clamp(count, 12, 80);
-      const topLimit = 78; // avoid blocking footer
-      for (let i = 0; i < particles; i++) {
-        const div = makeParticle(Math.random()*100, Math.random()*topLimit, colors[Math.floor(Math.random()*colors.length)]);
-        fwContainer.appendChild(div);
-        setTimeout(() => div.remove(), 2200);
-      }
-    }
-
-    function shootHearts(count=10) {
-      if (!fxEnabled) return;
-      const n = clamp(count, 6, 20);
-      for (let i = 0; i < n; i++) {
-        const h = document.createElement('div');
-        h.className = 'heart';
-        h.innerHTML = '💖';
-        h.style.left = (Math.random()*100) + 'vw';
-        h.style.animationDuration = (Math.random()*5 + 6) + 's';
-        h.style.animationDelay = (Math.random()*2.5) + 's';
-        heartsContainer.appendChild(h);
-        setTimeout(() => h.remove(), 12000);
-      }
-    }
-
-    function startLoops() {
-      stopLoops();
-      fwTimer = setInterval(() => bigBoom(54), 1400);
-      heartTimer = setInterval(() => shootHearts(12), 3600);
-    }
-    function stopLoops() {
-      if (fwTimer) clearInterval(fwTimer);
-      if (heartTimer) clearInterval(heartTimer);
-      fwTimer = heartTimer = null;
-    }
-
-    // Controls
-    const toggleFxBtn = document.getElementById('toggleFx');
-    const boomNowBtn  = document.getElementById('boomNow');
-    const heartNowBtn = document.getElementById('heartNow');
-    const editTextBtn = document.getElementById('editText');
-
-    toggleFxBtn.addEventListener('click', () => {
-      fxEnabled = !fxEnabled;
-      toggleFxBtn.textContent = fxEnabled ? 'Pause effects' : 'Resume effects';
-      toggleFxBtn.setAttribute('aria-pressed', String(fxEnabled));
-      if (fxEnabled) startLoops(); else stopLoops();
-    });
-
-    boomNowBtn.addEventListener('click', () => bigBoom(65));
-    heartNowBtn.addEventListener('click', () => shootHearts(16));
-
-    editTextBtn.addEventListener('click', () => {
-      const currentTitle = document.querySelector('h1').textContent;
-      const currentMsg   = document.querySelector('.subtitle').innerHTML.replace(/<br\/?>/gi, '\n');
-      const newTitle = prompt('Headline:', currentTitle);
-      const newMsg   = prompt('Message (you can use line breaks):', currentMsg);
-      if (newTitle) document.querySelector('h1').textContent = newTitle;
-      if (newMsg)   document.querySelector('.subtitle').innerHTML = newMsg.trim().replace(/\n/g, '<br/>');
-    });
-
-    // Respect prefers-reduced-motion from users
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function applyMotionPreference(e) {
-      const reduced = e.matches;
-      fxEnabled = !reduced;
-      toggleFxBtn.textContent = fxEnabled ? 'Pause effects' : 'Resume effects';
-      toggleFxBtn.setAttribute('aria-pressed', String(fxEnabled));
-      if (fxEnabled) startLoops(); else stopLoops();
-    }
-    prefersReduced.addEventListener('change', applyMotionPreference);
-    applyMotionPreference(prefersReduced);
-
-    // Initial pops
-    setTimeout(() => { bigBoom(60); shootHearts(14); }, 700);
-  </script>
-</body>
-</html>
+  <div id="intro">Tap
